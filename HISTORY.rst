@@ -2,6 +2,13 @@
 History
 =======
 
+0.2.25 (2026-01-23)
+--------------------
+* Limit the pandas to be older than 3.0 by @dachengx in https://github.com/XENONnT/rframe/pull/72
+
+**Full Changelog**: https://github.com/XENONnT/rframe/compare/v0.2.24...v0.2.25
+
+
 0.2.24 (2025-02-03)
 --------------------
 * Downgrade requests by @dachengx in https://github.com/XENONnT/rframe/pull/70
