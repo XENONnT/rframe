@@ -24,7 +24,7 @@ packages = [
 [tool.poetry.dependencies]
 python = ">=3.9,<3.13"
 pydantic = "<2.0"
-pandas = "*"
+pandas = "<3.0"
 toolz = "^1.0.0"
 requests = "^2.31.0"
 makefun = "^1.15.6"
