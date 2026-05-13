@@ -13,6 +13,8 @@ import pandas as pd
 from pydantic import BaseModel
 
 from pymongo.collection import Collection
+from pymongo.errors import OperationFailure, NotPrimaryError
+import warnings
 
 from rframe.interfaces.json import from_json
 from ..types import Interval
@@ -635,8 +637,25 @@ class MongoInterface(DatasourceInterface):
         except Exception as e:
             raise InsertionError(f"Mongodb has rejected this insertion:\n {e} ")
 
+    # def ensure_index(self, names, order=pymongo.ASCENDING):
+    #     self.source.create_index([(name, order) for name in names])
     def ensure_index(self, names, order=pymongo.ASCENDING):
-        self.source.create_index([(name, order) for name in names])
+        try:
+            self.source.create_index([(name, order) for name in names])
+        except NotPrimaryError:
+            warnings.warn(
+                "Could not verify or create database indexes because you are connected "
+                "to a read-only Secondary node. If you are only querying data "
+                "you can ignore this."
+            )
+        except OperationFailure as e:
+            if e.code == 13: # Unauthorized
+                warnings.warn(
+                    "Your account does not have permissions to create indexes on this database. "
+                    "Assuming indexes are already managed by an administrator."
+                )
+            else:
+                raise e
 
     def delete(self, doc):
         index = to_mongo(doc.index_labels)
